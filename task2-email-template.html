@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email Template – CodSoft Task 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ede8;
+    font-family: 'Lato', sans-serif;
+    padding: 40px 20px;
+    min-height: 100vh;
+  }
+  .page-title {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .page-title .badge {
+    display: inline-block;
+    background: #1a1a2e;
+    color: #e8c07d;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    font-family: 'Lato', sans-serif;
+  }
+  .page-title h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: #1a1a2e;
+  }
+
+  /* Email client wrapper */
+  .email-client {
+    max-width: 680px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 8px 40px #00000018;
+    overflow: hidden;
+  }
+
+  /* Client toolbar */
+  .client-toolbar {
+    background: #2d2d2d;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot-r { width:12px;height:12px;border-radius:50%;background:#ff5f57; }
+  .dot-y { width:12px;height:12px;border-radius:50%;background:#ffbd2e; }
+  .dot-g { width:12px;height:12px;border-radius:50%;background:#28c840; }
+  .client-toolbar span {
+    color: #888; font-size: 12px; margin-left: 16px;
+    flex: 1; text-align: center;
+  }
+
+  /* Email content */
+  .email-body { background: #fafaf8; }
+
+  /* Header */
+  .em-header {
+    background: #1a1a2e;
+    padding: 40px 50px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .em-header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 40px solid #e8c07d18;
+  }
+  .em-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 30%;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    border: 25px solid #ffffff08;
+  }
+  .em-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .em-logo span { color: #e8c07d; }
+  .em-header-tag {
+    display: inline-block;
+    background: #e8c07d22;
+    border: 1px solid #e8c07d55;
+    color: #e8c07d;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .em-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #fff;
+    line-height: 1.2;
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .em-header h2 em { color: #e8c07d; font-style: normal; }
+  .em-header p {
+    color: #aaa8c0;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 400px;
+    position: relative;
+  }
+
+  /* Hero image strip */
+  .hero-strip {
+    height: 6px;
+    background: linear-gradient(90deg, #e8c07d, #c97d3f, #1a1a2e);
+  }
+
+  /* Content sections */
+  .em-content { padding: 40px 50px; }
+
+  .greeting {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .greeting strong { font-weight: 700; color: #1a1a2e; }
+
+  .main-text {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 30px;
+  }
+
+  /* Offer card */
+  .offer-card {
+    background: #1a1a2e;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .offer-badge {
+    background: #e8c07d;
+    color: #1a1a2e;
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    border-radius: 10px;
+    padding: 10px 18px;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .offer-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .offer-text p { color: #aaa8c0; font-size: 13px; line-height: 1.6; }
+  .offer-code {
+    display: inline-block;
+    margin-top: 10px;
+    background: #e8c07d22;
+    border: 1px dashed #e8c07d88;
+    color: #e8c07d;
+    font-size: 13px;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  /* Feature grid */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+  .feat {
+    background: #f5f3ef;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+  }
+  .feat .icon { font-size: 26px; margin-bottom: 8px; }
+  .feat h4 { font-size: 13px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+  .feat p { font-size: 12px; color: #888; line-height: 1.5; }
+
+  /* CTA button */
+  .cta-wrap { text-align: center; margin: 10px 0 30px; }
+  .cta-btn {
+    display: inline-block;
+    background: #1a1a2e;
+    color: #e8c07d;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 16px 44px;
+    border-radius: 6px;
+    text-decoration: none;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 24px #1a1a2e44;
+    cursor: pointer;
+    border: none;
+    transition: background .2s, transform .1s;
+  }
+  .cta-btn:hover { background: #2a2a4e; }
+
+  /* Testimonial */
+  .testimonial {
+    background: #f0ede8;
+    border-left: 3px solid #e8c07d;
+    padding: 18px 22px;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 30px;
+  }
+  .testimonial p { font-size: 14px; color: #555; line-height: 1.7; font-style: italic; margin-bottom: 10px; }
+  .testimonial .author { font-size: 12px; font-weight: 700; color: #1a1a2e; }
+
+  /* Divider */
+  .em-divider { height: 1px; background: #e8e4dd; margin: 0 50px; }
+
+  /* Footer */
+  .em-footer {
+    padding: 28px 50px;
+    background: #f5f3ef;
+  }
+  .social-links { display: flex; gap: 12px; margin-bottom: 16px; }
+  .soc {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    background: #1a1a2e;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .em-footer p { font-size: 12px; color: #aaa; line-height: 1.8; }
+  .em-footer a { color: #1a1a2e; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .em-header, .em-content { padding: 28px 24px; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .offer-card { flex-direction: column; text-align: center; }
+    .em-divider { margin: 0 24px; }
+    .em-footer { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-title">
+  <div class="badge">CodSoft · Task 2</div>
+  <h1>Email Template</h1>
+</div>
+
+<div class="email-client">
+  <div class="client-toolbar">
+    <div class="dot-r"></div>
+    <div class="dot-y"></div>
+    <div class="dot-g"></div>
+    <span>Exclusive Offer Inside — Just For You 🎁</span>
+  </div>
+
+  <div class="email-body">
+    <!-- Header -->
+    <div class="em-header">
+      <div class="em-logo">Cod<span>Soft</span> Store</div>
+      <div class="em-header-tag">Members Only</div>
+      <h2>Unlock Your<br><em>Exclusive Offer</em></h2>
+      <p>We've handpicked something special just for you. Don't let this deal slip away.</p>
+    </div>
+    <div class="hero-strip"></div>
+
+    <!-- Body -->
+    <div class="em-content">
+      <p class="greeting">Hey <strong>Alex</strong>,</p>
+      <p class="main-text">
+        We noticed you've been with us for a while — and we truly appreciate that. As a token of our gratitude, we're giving you an exclusive discount that's only available to our top members.
+      </p>
+
+      <!-- Offer Card -->
+      <div class="offer-card">
+        <div class="offer-badge">30%<br><span style="font-size:14px;font-weight:400;">OFF</span></div>
+        <div class="offer-text">
+          <h3>Limited Time Offer</h3>
+          <p>Use the code below at checkout to get 30% off your next purchase. Valid for 48 hours only.</p>
+          <span class="offer-code">ALEX30</span>
+        </div>
+      </div>
+
+      <!-- Features -->
+      <div class="feature-grid">
+        <div class="feat">
+          <div class="icon">🚀</div>
+          <h4>Fast Delivery</h4>
+          <p>Ships within 24 hours of your order</p>
+        </div>
+        <div class="feat">
+          <div class="icon">🔒</div>
+          <h4>Secure Checkout</h4>
+          <p>256-bit SSL encrypted payments</p>
+        </div>
+        <div class="feat">
+          <div class="icon">↩️</div>
+          <h4>Easy Returns</h4>
+          <p>30-day hassle-free return policy</p>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta-wrap">
+        <button class="cta-btn">Shop Now &amp; Save 30% →</button>
+      </div>
+
+      <!-- Testimonial -->
+      <div class="testimonial">
+        <p>"CodSoft has completely transformed how our team collaborates. The quality and speed are unmatched — I couldn't imagine working without it."</p>
+        <span class="author">— Priya S., Product Manager at TechCorp</span>
+      </div>
+    </div>
+
+    <div class="em-divider"></div>
+
+    <!-- Footer -->
+    <div class="em-footer">
+      <div class="social-links">
+        <div class="soc">🐦</div>
+        <div class="soc">💼</div>
+        <div class="soc">📸</div>
+        <div class="soc">▶️</div>
+      </div>
+      <p>
+        You're receiving this because you signed up at <a href="#">codsoft.in</a>.<br>
+        <a href="#">Unsubscribe</a> · <a href="#">Privacy Policy</a> · <a href="#">Update Preferences</a>
+      </p>
+      <p style="margin-top:8px;">© 2026 CodSoft · contact@codsoft.in</p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
